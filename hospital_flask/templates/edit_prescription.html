@@ -1,62 +1,81 @@
-
 {% extends "base.html" %}
 
 {% block title %}Edit Prescription | MediCare+{% endblock %}
+
 {% block page_heading %}Edit Prescription{% endblock %}
+{% block page_sub %}Update prescription information{% endblock %}
 
 {% block content %}
 
-<h2>Update Prescription</h2>
-
-<form method="POST" class="appointment-form">
-
-    <div class="form-group">
-        <label>Medical Record</label>
-        <select name="record_id" required>
-            {% for record in records %}
-            <option value="{{ record[0] }}"
-                {% if record[0] == prescription[1] %}selected{% endif %}>
-                Record {{ record[0] }} - {{ record[1] }}
-            </option>
-            {% endfor %}
-        </select>
+<div class="page-header">
+    <div>
+        <h2>Update Prescription</h2>
+        <p>Edit the medication plan linked to this record.</p>
     </div>
+</div>
 
-    <div class="form-group">
-        <label>Medicine Name</label>
-        <input type="text" name="medicine_name"
-               value="{{ prescription[2] }}" required>
+<div class="stack" style="max-width: 760px;">
+    <div class="card">
+        <div class="card__head">
+            <div>
+                <div class="card__title">Prescription Information</div>
+                <div class="card__desc">Changes are saved immediately on submit.</div>
+            </div>
+        </div>
+        <div class="card__body">
+            <form method="POST">
+                <div class="form-grid">
+
+                    <div class="field field--full">
+                        <label>Medical Record</label>
+                        <select class="select" name="record_id" required>
+                            {% for record in records %}
+                            <option value="{{ record[0] }}"
+                                {% if record[0] == prescription[1] %}selected{% endif %}>
+                                Record {{ record[0] }} - {{ record[1] }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Medicine Name</label>
+                        <input class="input" type="text" name="medicine_name"
+                               value="{{ prescription[2] }}" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Dosage</label>
+                        <input class="input" type="text" name="dosage"
+                               value="{{ prescription[3] or '' }}">
+                    </div>
+
+                    <div class="field">
+                        <label>Frequency</label>
+                        <input class="input" type="text" name="frequency"
+                               value="{{ prescription[4] or '' }}">
+                    </div>
+
+                    <div class="field">
+                        <label>Duration</label>
+                        <input class="input" type="text" name="duration"
+                               value="{{ prescription[5] or '' }}">
+                    </div>
+
+                    <div class="field field--full">
+                        <label>Instructions</label>
+                        <textarea class="textarea" name="instructions">{{ prescription[6] or '' }}</textarea>
+                    </div>
+
+                </div>
+
+                <div class="form-actions mt-22">
+                    <button type="submit" class="btn btn--primary">Update Prescription</button>
+                    <a href="/prescriptions" class="btn btn--ghost">Cancel</a>
+                </div>
+            </form>
+        </div>
     </div>
-
-    <div class="form-group">
-        <label>Dosage</label>
-        <input type="text" name="dosage"
-               value="{{ prescription[3] or '' }}">
-    </div>
-
-    <div class="form-group">
-        <label>Frequency</label>
-        <input type="text" name="frequency"
-               value="{{ prescription[4] or '' }}">
-    </div>
-
-    <div class="form-group">
-        <label>Duration</label>
-        <input type="text" name="duration"
-               value="{{ prescription[5] or '' }}">
-    </div>
-
-    <div class="form-group">
-        <label>Instructions</label>
-        <textarea name="instructions">{{ prescription[6] or '' }}</textarea>
-    </div>
-
-    <button type="submit" class="appointment-submit">
-        Update Prescription
-    </button>
-
-</form>
-
-<a href="/prescriptions">Back to Prescriptions</a>
+</div>
 
 {% endblock %}

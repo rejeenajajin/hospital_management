@@ -1,44 +1,61 @@
-
 {% extends "base.html" %}
 
 {% block title %}Edit Room | MediCare+{% endblock %}
 
 {% block page_heading %}Edit Room{% endblock %}
+{% block page_sub %}Update room information{% endblock %}
 
 {% block content %}
 
-<h2>Update Room Information</h2>
-<p>Edit room details below</p>
-
-<form method="POST" class="appointment-form">
-
-    <div class="form-group">
-        <label>Room Number</label>
-        <input type="text" value="{{ room[1] }}" readonly>
+<div class="page-header">
+    <div>
+        <h2>Update Room Information</h2>
+        <p>Edit the room type and floor number.</p>
     </div>
+</div>
 
-    <div class="form-group">
-        <label>Room Type</label>
-        <select name="room_type" required>
-            <option value="General" {% if room[2] == 'General' %}selected{% endif %}>General</option>
-            <option value="Private" {% if room[2] == 'Private' %}selected{% endif %}>Private</option>
-            <option value="ICU" {% if room[2] == 'ICU' %}selected{% endif %}>ICU</option>
-            <option value="Emergency" {% if room[2] == 'Emergency' %}selected{% endif %}>Emergency</option>
-        </select>
+<div class="stack" style="max-width: 760px;">
+    <div class="card">
+        <div class="card__head">
+            <div>
+                <div class="card__title">Room Information</div>
+                <div class="card__desc">Changes are saved immediately on submit.</div>
+            </div>
+        </div>
+        <div class="card__body">
+            <form method="POST">
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label>Room Number</label>
+                        <input class="input" type="text" value="{{ room[1] }}" readonly>
+                    </div>
+
+                    <div class="field">
+                        <label>Room Type</label>
+                        <select class="select" name="room_type" required>
+                            <option value="General" {% if room[2] == 'General' %}selected{% endif %}>General</option>
+                            <option value="Private" {% if room[2] == 'Private' %}selected{% endif %}>Private</option>
+                            <option value="ICU" {% if room[2] == 'ICU' %}selected{% endif %}>ICU</option>
+                            <option value="Emergency" {% if room[2] == 'Emergency' %}selected{% endif %}>Emergency</option>
+                        </select>
+                    </div>
+
+                    <div class="field field--full">
+                        <label>Floor Number</label>
+                        <input class="input" type="number" name="floor_number"
+                               value="{{ room[3] }}" required>
+                    </div>
+
+                </div>
+
+                <div class="form-actions mt-22">
+                    <button type="submit" class="btn btn--primary">Update Room</button>
+                    <a href="/rooms" class="btn btn--ghost">Cancel</a>
+                </div>
+            </form>
+        </div>
     </div>
-
-    <div class="form-group">
-        <label>Floor Number</label>
-        <input
-            type="number"
-            name="floor_number"
-            value="{{ room[3] }}"
-            required
-        >
-    </div>
-
-    <button type="submit" class="appointment-submit">Update Room</button>
-
-</form>
+</div>
 
 {% endblock %}

@@ -1,78 +1,212 @@
-
 {% extends "base.html" %}
 
 {% block title %}Dashboard | MediCare+{% endblock %}
 
-{% block page_heading %}Dashboard Overview{% endblock %}
+{% block page_heading %}Dashboard{% endblock %}
+{% block page_sub %}Hospital overview and key metrics{% endblock %}
 
 {% block content %}
 
-<div class="welcome-section">
-    <h2>Welcome to MediCare+</h2>
-    <p>Hospital Management System Overview</p>
+<div class="page-header">
+    <div>
+        <h2>Welcome back</h2>
+        <p>Here is the current state of your hospital operations.</p>
+    </div>
 </div>
 
-<!-- Statistics Cards -->
-<div class="dashboard-cards">
+<div class="stat-grid">
 
-    <a href="/patients" class="stat-card">
-        <div class="card-icon">👥</div>
-        <h3>Total Patients</h3>
-        <h2>{{ patient_count }}</h2>
+    <a href="/patients" class="stat-card" data-tone="blue">
+        <div class="stat-card__top">
+            <span class="stat-card__label">Total Patients</span>
+            <span class="stat-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+            </span>
+        </div>
+        <div class="stat-card__value">{{ patient_count }}</div>
+        <div class="stat-card__foot">
+            <span>Manage patient records</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+        </div>
     </a>
 
-    <a href="/doctors" class="stat-card">
-        <div class="card-icon">🩺</div>
-        <h3>Total Doctors</h3>
-        <h2>{{ doctor_count }}</h2>
+    <a href="/doctors" class="stat-card" data-tone="teal">
+        <div class="stat-card__top">
+            <span class="stat-card__label">Total Doctors</span>
+            <span class="stat-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 8v8M8 12h8"/>
+                </svg>
+            </span>
+        </div>
+        <div class="stat-card__value">{{ doctor_count }}</div>
+        <div class="stat-card__foot">
+            <span>View medical staff</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+        </div>
     </a>
 
-    <a href="/appointments" class="stat-card">
-        <div class="card-icon">📅</div>
-        <h3>Total Appointments</h3>
-        <h2>{{ appointment_count }}</h2>
+    <a href="/appointments" class="stat-card" data-tone="violet">
+        <div class="stat-card__top">
+            <span class="stat-card__label">Total Appointments</span>
+            <span class="stat-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2"/>
+                    <path d="M16 2v4M8 2v4M3 10h18"/>
+                </svg>
+            </span>
+        </div>
+        <div class="stat-card__value">{{ appointment_count }}</div>
+        <div class="stat-card__foot">
+            <span>Appointment schedule</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+        </div>
     </a>
 
-    <!-- Paid Revenue -->
-    <a href="/billing?status=Paid" class="stat-card">
-        <div class="card-icon">💰</div>
-        <h3>Total Revenue</h3>
-        <h2>₹ {{ total_revenue }}</h2>
+    <a href="/billing?status=Paid" class="stat-card" data-tone="green">
+        <div class="stat-card__top">
+            <span class="stat-card__label">Total Revenue</span>
+            <span class="stat-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="5" width="20" height="14" rx="2"/>
+                    <path d="M2 10h20"/>
+                </svg>
+            </span>
+        </div>
+        <div class="stat-card__value">&#8377; {{ total_revenue }}</div>
+        <div class="stat-card__foot">
+            <span>View paid bills</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+        </div>
     </a>
 
-    <!-- Available Rooms -->
-    <a href="/rooms?status=Available" class="stat-card">
-        <div class="card-icon">🟢</div>
-        <h3>Available Rooms</h3>
-        <h2>{{ available_rooms }}</h2>
+    <a href="/rooms?status=Available" class="stat-card" data-tone="cyan">
+        <div class="stat-card__top">
+            <span class="stat-card__label">Available Rooms</span>
+            <span class="stat-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 10.5 12 3l9 7.5"/>
+                    <path d="M5 9.5V21h14V9.5"/>
+                    <path d="M10 21v-6h4v6"/>
+                </svg>
+            </span>
+        </div>
+        <div class="stat-card__value">{{ available_rooms }}</div>
+        <div class="stat-card__foot">
+            <span>See available rooms</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+        </div>
     </a>
 
-    <!-- Occupied Rooms -->
-    <a href="/rooms?status=Occupied" class="stat-card">
-        <div class="card-icon">🔴</div>
-        <h3>Occupied Rooms</h3>
-        <h2>{{ occupied_rooms }}</h2>
+    <a href="/rooms?status=Occupied" class="stat-card" data-tone="amber">
+        <div class="stat-card__top">
+            <span class="stat-card__label">Occupied Rooms</span>
+            <span class="stat-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 10.5 12 3l9 7.5"/>
+                    <path d="M5 9.5V21h14V9.5"/>
+                    <path d="M10 21v-6h4v6"/>
+                </svg>
+            </span>
+        </div>
+        <div class="stat-card__value">{{ occupied_rooms }}</div>
+        <div class="stat-card__foot">
+            <span>Currently occupied</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+        </div>
     </a>
 
-    <!-- Today's Appointments -->
-    <a href="/appointments" class="stat-card">
-        <div class="card-icon">🗓️</div>
-        <h3>Today's Appointments</h3>
-        <h2>{{ today_appointments }}</h2>
+    <a href="/appointments" class="stat-card" data-tone="blue">
+        <div class="stat-card__top">
+            <span class="stat-card__label">Today's Appointments</span>
+            <span class="stat-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 7v5l3 2"/>
+                </svg>
+            </span>
+        </div>
+        <div class="stat-card__value">{{ today_appointments }}</div>
+        <div class="stat-card__foot">
+            <span>Today's schedule</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+        </div>
     </a>
 
-    <!-- Pending Payments -->
-    <a href="/billing?status=Pending" class="stat-card">
-        <div class="card-icon">⏳</div>
-        <h3>Pending Payments</h3>
-        <h2>₹ {{ pending_payments }}</h2>
+    <a href="/billing?status=Pending" class="stat-card" data-tone="amber">
+        <div class="stat-card__top">
+            <span class="stat-card__label">Pending Payments</span>
+            <span class="stat-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 7v5l3 2"/>
+                </svg>
+            </span>
+        </div>
+        <div class="stat-card__value">&#8377; {{ pending_payments }}</div>
+        <div class="stat-card__foot">
+            <span>Outstanding invoices</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+        </div>
     </a>
 
-    <!-- Partial Payments -->
-    <a href="/billing?status=Partial" class="stat-card">
-        <div class="card-icon">💳</div>
-        <h3>Partial Payments</h3>
-        <h2>₹ {{ partial_payments }}</h2>
+    <a href="/billing?status=Partial" class="stat-card" data-tone="rose">
+        <div class="stat-card__top">
+            <span class="stat-card__label">Partial Payments</span>
+            <span class="stat-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="5" width="20" height="14" rx="2"/>
+                    <path d="M2 10h20"/>
+                </svg>
+            </span>
+        </div>
+        <div class="stat-card__value">&#8377; {{ partial_payments }}</div>
+        <div class="stat-card__foot">
+            <span>Partially settled bills</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+        </div>
     </a>
 
 </div>

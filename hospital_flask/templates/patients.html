@@ -1,149 +1,161 @@
-
 {% extends "base.html" %}
 
 {% block title %}Patients | MediCare+{% endblock %}
 
 {% block page_heading %}Patients{% endblock %}
+{% block page_sub %}Manage registered patients{% endblock %}
 
 {% block content %}
 
-<h2>Patient Details</h2>
-<p>Manage registered patients</p>
-
-<!-- Back to Dashboard Button -->
-<div style="margin: 20px 0;">
-    <a href="/" class="report-btn">Back to Dashboard</a>
+<div class="page-header">
+    <div>
+        <h2>Patients</h2>
+        <p>Register new patients and manage existing patient records.</p>
+    </div>
+    <div class="page-header__actions">
+        <a href="/" class="btn btn--ghost btn--sm">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 12H5M11 18l-6-6 6-6"/>
+            </svg>
+            Back to Dashboard
+        </a>
+    </div>
 </div>
 
-<!-- Add Patient Form -->
-<h3>Add New Patient</h3>
+<div class="stack">
 
-<form method="POST" action="/patients">
+    <!-- Add Patient -->
+    <div class="card">
+        <div class="card__head">
+            <div>
+                <div class="card__title">Add New Patient</div>
+                <div class="card__desc">Enter the patient's personal and contact details.</div>
+            </div>
+        </div>
+        <div class="card__body">
+            <form method="POST" action="/patients">
+                <div class="form-grid">
 
-    <div class="form-group">
-        <label>First Name</label>
-        <input type="text" name="first_name"
-               placeholder="Enter first name" required>
-    </div>
-
-    <div class="form-group">
-        <label>Last Name</label>
-        <input type="text" name="last_name"
-               placeholder="Enter last name" required>
-    </div>
-
-    <div class="form-group">
-        <label>Date of Birth</label>
-        <input type="date" name="date_of_birth" required>
-    </div>
-
-    <div class="form-group">
-        <label>Gender</label>
-        <select name="gender" required>
-            <option value="">Select Gender</option>
-            <option value="Male">Male</option>
-            <option value="Female">Female</option>
-            <option value="Other">Other</option>
-        </select>
-    </div>
-
-    <div class="form-group">
-        <label>Phone</label>
-        <input type="text" name="phone"
-               placeholder="Enter phone number" required>
-    </div>
-
-    <div class="form-group">
-        <label>Address</label>
-        <textarea name="address"
-                  placeholder="Enter address" required></textarea>
-    </div>
-
-    <button type="submit">Add Patient</button>
-
-</form>
-
-<hr>
-
-<!-- Registered Patients -->
-<h3>Registered Patients</h3>
-
-<!-- Search Patients -->
-<div class="search-box">
-    <input
-        type="text"
-        id="patientSearch"
-        placeholder="Search by Patient ID or Name..."
-        onkeyup="searchPatients()"
-    >
-</div>
-
-<!-- Patient Table -->
-<div class="table-container">
-
-    <table id="patientTable">
-
-        <thead>
-            <tr>
-                <th>Patient ID</th>
-                <th>First Name</th>
-                <th>Last Name</th>
-                <th>Date of Birth</th>
-                <th>Gender</th>
-                <th>Phone</th>
-                <th>Address</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-
-        <tbody>
-
-            {% for patient in patients %}
-
-            <tr>
-                <td>{{ patient[0] }}</td>
-                <td>{{ patient[1] }}</td>
-                <td>{{ patient[2] }}</td>
-                <td>{{ patient[3] }}</td>
-                <td>{{ patient[4] }}</td>
-                <td>{{ patient[5] }}</td>
-                <td>{{ patient[6] }}</td>
-
-                <td>
-                    <div class="action-buttons">
-
-                        <a href="/patient_history/{{ patient[0] }}">
-                            <button type="button" class="edit-btn">
-                                View History
-                            </button>
-                        </a>
-
-                        <a href="/edit_patient/{{ patient[0] }}">
-                            <button type="button" class="edit-btn">
-                                Edit
-                            </button>
-                        </a>
-
-                        <form method="POST"
-                              action="/delete_patient/{{ patient[0] }}"
-                              onsubmit="return confirm('Are you sure you want to delete this patient?');">
-
-                            <button type="submit" class="delete-btn">
-                                Delete
-                            </button>
-
-                        </form>
-
+                    <div class="field">
+                        <label>First Name</label>
+                        <input class="input" type="text" name="first_name"
+                               placeholder="Enter first name" required>
                     </div>
-                </td>
 
-            </tr>
+                    <div class="field">
+                        <label>Last Name</label>
+                        <input class="input" type="text" name="last_name"
+                               placeholder="Enter last name" required>
+                    </div>
 
-            {% endfor %}
+                    <div class="field">
+                        <label>Date of Birth</label>
+                        <input class="input" type="date" name="date_of_birth" required>
+                    </div>
 
-        </tbody>
+                    <div class="field">
+                        <label>Gender</label>
+                        <select class="select" name="gender" required>
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
 
-    </table>
+                    <div class="field">
+                        <label>Phone</label>
+                        <input class="input" type="text" name="phone"
+                               placeholder="Enter phone number" required>
+                    </div>
+
+                    <div class="field field--full">
+                        <label>Address</label>
+                        <textarea class="textarea" name="address"
+                                  placeholder="Enter address" required></textarea>
+                    </div>
+
+                </div>
+
+                <div class="form-actions mt-22">
+                    <button type="submit" class="btn btn--primary">Add Patient</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Registered Patients -->
+    <div class="card">
+        <div class="toolbar">
+            <div>
+                <div class="card__title">Registered Patients</div>
+                <div class="card__desc">Search and manage patient records</div>
+            </div>
+            <div class="toolbar__group">
+                <div class="search">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="7"/>
+                        <path d="m21 21-4.3-4.3"/>
+                    </svg>
+                    <input type="text" id="patientSearch"
+                           placeholder="Search by Patient ID or Name..."
+                           onkeyup="searchPatients()">
+                </div>
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <table class="data-table" id="patientTable">
+                <thead>
+                    <tr>
+                        <th>Patient ID</th>
+                        <th>First Name</th>
+                        <th>Last Name</th>
+                        <th>Date of Birth</th>
+                        <th>Gender</th>
+                        <th>Phone</th>
+                        <th>Address</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for patient in patients %}
+                    <tr>
+                        <td class="cell-id">{{ patient[0] }}</td>
+                        <td class="cell-strong">{{ patient[1] }}</td>
+                        <td class="cell-strong">{{ patient[2] }}</td>
+                        <td>{{ patient[3] }}</td>
+                        <td>{{ patient[4] }}</td>
+                        <td>{{ patient[5] }}</td>
+                        <td>{{ patient[6] }}</td>
+                        <td>
+                            <div class="actions">
+                                <a href="/patient_history/{{ patient[0] }}"
+                                   class="btn btn--outline btn--sm">History</a>
+                                <a href="/edit_patient/{{ patient[0] }}"
+                                   class="btn btn--outline btn--sm">Edit</a>
+                                <form method="POST"
+                                      action="/delete_patient/{{ patient[0] }}"
+                                      onsubmit="return confirm('Are you sure you want to delete this patient?');">
+                                    <button type="submit" class="btn btn--danger btn--sm">
+                                        Delete
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td class="empty-cell" colspan="8">No patients found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
 
 </div>
 

@@ -1,87 +1,84 @@
-
 {% extends "base.html" %}
 
 {% block title %}Edit Staff | MediCare+{% endblock %}
 
 {% block page_heading %}Edit Staff{% endblock %}
+{% block page_sub %}Update staff information{% endblock %}
 
 {% block content %}
 
-<h2>Edit Staff Details</h2>
-<p>Update staff information</p>
-
-<form method="POST" class="appointment-form">
-
-    <div class="form-group">
-        <label>First Name</label>
-        <input
-            type="text"
-            name="first_name"
-            value="{{ member[1] }}"
-            required
-        >
+<div class="page-header">
+    <div>
+        <h2>Edit Staff Details</h2>
+        <p>Update the staff member's role, department and contact info.</p>
     </div>
+</div>
 
-    <div class="form-group">
-        <label>Last Name</label>
-        <input
-            type="text"
-            name="last_name"
-            value="{{ member[2] }}"
-            required
-        >
+<div class="stack" style="max-width: 760px;">
+    <div class="card">
+        <div class="card__head">
+            <div>
+                <div class="card__title">Staff Information</div>
+                <div class="card__desc">Changes are saved immediately on submit.</div>
+            </div>
+        </div>
+        <div class="card__body">
+            <form method="POST">
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label>First Name</label>
+                        <input class="input" type="text" name="first_name"
+                               value="{{ member[1] }}" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Last Name</label>
+                        <input class="input" type="text" name="last_name"
+                               value="{{ member[2] }}" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Role</label>
+                        <input class="input" type="text" name="role"
+                               value="{{ member[3] }}" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Department</label>
+                        <select class="select" name="department_id">
+                            <option value="">Select Department</option>
+
+                            {% for department in departments %}
+                            <option value="{{ department[0] }}"
+                                {% if member[4] == department[0] %}selected{% endif %}>
+                                {{ department[1] }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Phone</label>
+                        <input class="input" type="text" name="phone"
+                               value="{{ member[5] or '' }}">
+                    </div>
+
+                    <div class="field">
+                        <label>Email</label>
+                        <input class="input" type="email" name="email"
+                               value="{{ member[6] or '' }}">
+                    </div>
+
+                </div>
+
+                <div class="form-actions mt-22">
+                    <button type="submit" class="btn btn--primary">Update Staff</button>
+                    <a href="/staff" class="btn btn--ghost">Cancel</a>
+                </div>
+            </form>
+        </div>
     </div>
-
-    <div class="form-group">
-        <label>Role</label>
-        <input
-            type="text"
-            name="role"
-            value="{{ member[3] }}"
-            required
-        >
-    </div>
-
-    <div class="form-group">
-        <label>Department</label>
-        <select name="department_id">
-
-            <option value="">Select Department</option>
-
-            {% for department in departments %}
-            <option
-                value="{{ department[0] }}"
-                {% if member[4] == department[0] %}selected{% endif %}
-            >
-                {{ department[1] }}
-            </option>
-            {% endfor %}
-
-        </select>
-    </div>
-
-    <div class="form-group">
-        <label>Phone</label>
-        <input
-            type="text"
-            name="phone"
-            value="{{ member[5] or '' }}"
-        >
-    </div>
-
-    <div class="form-group">
-        <label>Email</label>
-        <input
-            type="email"
-            name="email"
-            value="{{ member[6] or '' }}"
-        >
-    </div>
-
-    <button type="submit" class="appointment-submit">
-        Update Staff
-    </button>
-
-</form>
+</div>
 
 {% endblock %}

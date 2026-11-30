@@ -1,11 +1,16 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
 
     <title>{% block title %}Hospital Management System{% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/style.css') }}">
@@ -13,62 +18,263 @@
 
 <body>
 
-    <div class="app-container">
+{% set p = request.path %}
+{% set active = {
+    'dashboard': p == '/',
+    'patients': p.startswith('/patients') or p.startswith('/edit_patient') or p.startswith('/patient_history'),
+    'appointments': p.startswith('/appointments') or p.startswith('/edit_appointment'),
+    'doctors': p.startswith('/doctors') or p.startswith('/edit_doctor'),
+    'departments': p.startswith('/departments') or p.startswith('/edit_department'),
+    'medical_records': p.startswith('/medical_records') or p.startswith('/edit_medical_record'),
+    'prescriptions': p.startswith('/prescriptions') or p.startswith('/edit_prescription'),
+    'billing': p.startswith('/billing') and not p.startswith('/billing_report'),
+    'admissions': p.startswith('/admissions') or p.startswith('/edit_admission'),
+    'rooms': p.startswith('/rooms') or p.startswith('/edit_room'),
+    'staff': p.startswith('/staff') or p.startswith('/edit_staff'),
+    'reports': p.startswith('/reports') or p.endswith('_report')
+} %}
 
-        <!-- Sidebar -->
-        <aside class="sidebar">
+<div class="app-shell">
 
-            <div class="logo">
-                <h2>✚ MediCare+</h2>
-                <p>HOSPITAL MANAGEMENT</p>
+    <!-- ================= Sidebar ================= -->
+    <aside class="sidebar">
+
+        <div class="sidebar__brand">
+            <span class="brand-mark" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2.4"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 5v14M5 12h14"/>
+                </svg>
+            </span>
+            <span class="brand-text">
+                <span class="brand-name">MediCare+</span>
+                <span class="brand-sub">Hospital Suite</span>
+            </span>
+        </div>
+
+        <nav class="sidebar__nav">
+
+            <div class="nav-group">
+                <div class="nav-group__label">Overview</div>
+                <a href="/" class="nav-link {% if active.dashboard %}is-active{% endif %}">
+                    <span class="nav-link__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                            <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+                            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                        </svg>
+                    </span>
+                    <span class="nav-link__label">Dashboard</span>
+                </a>
             </div>
 
-            <nav>
-                <a href="/">Dashboard</a>
-                <a href="/patients">Patients</a>
-                <a href="/appointments">Appointments</a>
-                <a href="/doctors">Doctors</a>
-                <a href="/departments">Departments</a>
-                <a href="/medical_records">Medical Records</a>
-                <a href="/prescriptions">Prescriptions</a>
-                <a href="/billing">Billing</a>
-                <a href="/admissions">Admissions</a>
-                <a href="/rooms">Rooms</a>
-                <a href="/staff">Staff</a>
-                <a href="/reports">Reports & Export</a>
-            </nav>
+            <div class="nav-group">
+                <div class="nav-group__label">Clinical</div>
 
-            <!-- Logout Button -->
-            <div class="sidebar-logout">
-                <a href="/logout" class="logout-btn">Logout</a>
+                <a href="/patients" class="nav-link {% if active.patients %}is-active{% endif %}">
+                    <span class="nav-link__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                    </span>
+                    <span class="nav-link__label">Patients</span>
+                </a>
+
+                <a href="/appointments" class="nav-link {% if active.appointments %}is-active{% endif %}">
+                    <span class="nav-link__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="18" height="18" rx="2"/>
+                            <path d="M16 2v4M8 2v4M3 10h18"/>
+                        </svg>
+                    </span>
+                    <span class="nav-link__label">Appointments</span>
+                </a>
+
+                <a href="/doctors" class="nav-link {% if active.doctors %}is-active{% endif %}">
+                    <span class="nav-link__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path d="M12 8v8M8 12h8"/>
+                        </svg>
+                    </span>
+                    <span class="nav-link__label">Doctors</span>
+                </a>
+
+                <a href="/departments" class="nav-link {% if active.departments %}is-active{% endif %}">
+                    <span class="nav-link__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2 2 7l10 5 10-5-10-5Z"/>
+                            <path d="m2 17 10 5 10-5"/>
+                            <path d="m2 12 10 5 10-5"/>
+                        </svg>
+                    </span>
+                    <span class="nav-link__label">Departments</span>
+                </a>
+
+                <a href="/medical_records" class="nav-link {% if active.medical_records %}is-active{% endif %}">
+                    <span class="nav-link__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <path d="M14 2v6h6"/>
+                            <path d="M16 13H8M16 17H8M10 9H8"/>
+                        </svg>
+                    </span>
+                    <span class="nav-link__label">Medical Records</span>
+                </a>
+
+                <a href="/prescriptions" class="nav-link {% if active.prescriptions %}is-active{% endif %}">
+                    <span class="nav-link__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M10.5 20.5 3.5 13.5a5 5 0 0 1 7-7l7 7a5 5 0 0 1-7 7Z"/>
+                            <path d="m8.5 8.5 7 7"/>
+                        </svg>
+                    </span>
+                    <span class="nav-link__label">Prescriptions</span>
+                </a>
             </div>
 
-            <div class="sidebar-footer">
-                <p>Hospital Management System</p>
+            <div class="nav-group">
+                <div class="nav-group__label">Operations</div>
+
+                <a href="/admissions" class="nav-link {% if active.admissions %}is-active{% endif %}">
+                    <span class="nav-link__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="8" y="2" width="8" height="4" rx="1"/>
+                            <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+                            <path d="M9 12h6M9 16h4"/>
+                        </svg>
+                    </span>
+                    <span class="nav-link__label">Admissions</span>
+                </a>
+
+                <a href="/rooms" class="nav-link {% if active.rooms %}is-active{% endif %}">
+                    <span class="nav-link__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 10.5 12 3l9 7.5"/>
+                            <path d="M5 9.5V21h14V9.5"/>
+                            <path d="M10 21v-6h4v6"/>
+                        </svg>
+                    </span>
+                    <span class="nav-link__label">Rooms</span>
+                </a>
+
+                <a href="/staff" class="nav-link {% if active.staff %}is-active{% endif %}">
+                    <span class="nav-link__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </span>
+                    <span class="nav-link__label">Staff</span>
+                </a>
             </div>
 
-        </aside>
+            <div class="nav-group">
+                <div class="nav-group__label">Finance</div>
 
-        <!-- Main Content -->
-        <main class="main-content">
+                <a href="/billing" class="nav-link {% if active.billing %}is-active{% endif %}">
+                    <span class="nav-link__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="5" width="20" height="14" rx="2"/>
+                            <path d="M2 10h20"/>
+                        </svg>
+                    </span>
+                    <span class="nav-link__label">Billing</span>
+                </a>
+            </div>
 
-            <header class="topbar">
-                <h2>{% block page_heading %}Dashboard{% endblock %}</h2>
-                <span>Administrator</span>
-            </header>
+            <div class="nav-group">
+                <div class="nav-group__label">Insights</div>
 
-            <section class="content">
+                <a href="/reports" class="nav-link {% if active.reports %}is-active{% endif %}">
+                    <span class="nav-link__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 3v18h18"/>
+                            <path d="M7 15v2M12 11v6M17 7v10"/>
+                        </svg>
+                    </span>
+                    <span class="nav-link__label">Reports &amp; Export</span>
+                </a>
+            </div>
 
-                {% block content %}
-                {% endblock %}
+        </nav>
 
-            </section>
+        <div class="sidebar__foot">
+            <a href="/logout" class="logout-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                    <path d="m16 17 5-5-5-5M21 12H9"/>
+                </svg>
+                <span>Logout</span>
+            </a>
+        </div>
 
-        </main>
+    </aside>
+
+    <!-- ================= Main ================= -->
+    <div class="main">
+
+        <header class="topbar">
+            <div class="topbar__left">
+                <button class="nav-toggle" type="button" onclick="toggleNav()"
+                        aria-label="Toggle navigation">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 6h18M3 12h18M3 18h18"/>
+                    </svg>
+                </button>
+                <div>
+                    <div class="page-head__title">{% block page_heading %}Dashboard{% endblock %}</div>
+                    <div class="page-head__sub">{% block page_sub %}Hospital Management System{% endblock %}</div>
+                </div>
+            </div>
+
+            <div class="topbar__right">
+                <div class="user-mini">
+                    <span class="user-mini__avatar">
+                        {{ (session.get('username') or 'A')[0]|upper }}
+                    </span>
+                    <span class="user-mini__meta">
+                        <span class="user-mini__name">{{ session.get('username', 'Administrator') }}</span>
+                        <span class="user-mini__role">{{ session.get('role', 'admin') }}</span>
+                    </span>
+                </div>
+            </div>
+        </header>
+
+        <section class="content">
+            {% block content %}{% endblock %}
+        </section>
 
     </div>
 
+</div>
+
+<div class="nav-scrim" onclick="toggleNav()"></div>
+
 <script>
+
+function toggleNav() {
+    document.body.classList.toggle("nav-open");
+}
 
 function searchPatients() {
     let input = document.getElementById("patientSearch");

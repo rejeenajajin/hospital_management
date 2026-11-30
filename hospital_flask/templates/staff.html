@@ -1,134 +1,156 @@
-
 {% extends "base.html" %}
 
 {% block title %}Staff | MediCare+{% endblock %}
 
 {% block page_heading %}Staff{% endblock %}
+{% block page_sub %}Manage hospital staff members{% endblock %}
 
 {% block content %}
 
-<h2>Add Staff</h2>
-<p>Enter staff information</p>
-
-<!-- Back to Dashboard Button -->
-<div style="margin: 20px 0;">
-    <a href="/" class="report-btn">Back to Dashboard</a>
+<div class="page-header">
+    <div>
+        <h2>Staff</h2>
+        <p>Register staff members and keep their contact details current.</p>
+    </div>
+    <div class="page-header__actions">
+        <a href="/" class="btn btn--ghost btn--sm">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 12H5M11 18l-6-6 6-6"/>
+            </svg>
+            Back to Dashboard
+        </a>
+    </div>
 </div>
 
-<!-- Add Staff Form -->
-<form method="POST" class="appointment-form">
+<div class="stack">
 
-    <div class="form-group">
-        <label>First Name</label>
-        <input type="text" name="first_name"
-               placeholder="Enter first name" required>
-    </div>
+    <!-- Add Staff -->
+    <div class="card">
+        <div class="card__head">
+            <div>
+                <div class="card__title">Add New Staff</div>
+                <div class="card__desc">Enter the staff member's role, department and contact info.</div>
+            </div>
+        </div>
+        <div class="card__body">
+            <form method="POST">
+                <div class="form-grid">
 
-    <div class="form-group">
-        <label>Last Name</label>
-        <input type="text" name="last_name"
-               placeholder="Enter last name" required>
-    </div>
-
-    <div class="form-group">
-        <label>Role</label>
-        <input type="text" name="role"
-               placeholder="Enter staff role" required>
-    </div>
-
-    <div class="form-group">
-        <label>Department</label>
-        <select name="department_id">
-            <option value="">Select Department</option>
-            {% for department in departments %}
-            <option value="{{ department[0] }}">
-                {{ department[1] }}
-            </option>
-            {% endfor %}
-        </select>
-    </div>
-
-    <div class="form-group">
-        <label>Phone</label>
-        <input type="text" name="phone"
-               placeholder="Enter phone number">
-    </div>
-
-    <div class="form-group">
-        <label>Email</label>
-        <input type="email" name="email"
-               placeholder="Enter email address">
-    </div>
-
-    <button type="submit" class="appointment-submit">
-        Add Staff
-    </button>
-
-</form>
-
-<hr>
-
-<!-- Staff Details -->
-<h2>Staff Details</h2>
-<p>Hospital staff information</p>
-
-<!-- Search -->
-<div class="search-box">
-    <input type="text" id="staffSearch"
-           placeholder="Search staff records..."
-           onkeyup="searchStaff()">
-</div>
-
-<!-- Staff Table -->
-<div class="table-container">
-
-    <table id="staffTable">
-
-        <thead>
-            <tr>
-                {% for column in columns %}
-                <th>{{ column }}</th>
-                {% endfor %}
-                <th>Actions</th>
-            </tr>
-        </thead>
-
-        <tbody>
-            {% for member in staff %}
-            <tr>
-
-                {% for value in member %}
-                <td>{{ value }}</td>
-                {% endfor %}
-
-                <td>
-                    <div class="action-buttons">
-
-                        <!-- Edit Button -->
-                        <a href="/edit_staff/{{ member[0] }}"
-                           class="edit-btn">
-                            Edit
-                        </a>
-
-                        <!-- Delete Button -->
-                        <form method="POST"
-                              action="/delete_staff/{{ member[0] }}"
-                              onsubmit="return confirm('Are you sure you want to delete this staff member?');">
-
-                            <button type="submit" class="delete-btn">
-                                Delete
-                            </button>
-
-                        </form>
-
+                    <div class="field">
+                        <label>First Name</label>
+                        <input class="input" type="text" name="first_name"
+                               placeholder="Enter first name" required>
                     </div>
-                </td>
 
-            </tr>
-            {% endfor %}
-        </tbody>
+                    <div class="field">
+                        <label>Last Name</label>
+                        <input class="input" type="text" name="last_name"
+                               placeholder="Enter last name" required>
+                    </div>
 
-    </table>
+                    <div class="field">
+                        <label>Role</label>
+                        <input class="input" type="text" name="role"
+                               placeholder="Enter staff role" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Department</label>
+                        <select class="select" name="department_id">
+                            <option value="">Select Department</option>
+                            {% for department in departments %}
+                            <option value="{{ department[0] }}">
+                                {{ department[1] }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Phone</label>
+                        <input class="input" type="text" name="phone"
+                               placeholder="Enter phone number">
+                    </div>
+
+                    <div class="field">
+                        <label>Email</label>
+                        <input class="input" type="email" name="email"
+                               placeholder="Enter email address">
+                    </div>
+
+                </div>
+
+                <div class="form-actions mt-22">
+                    <button type="submit" class="btn btn--primary">Add Staff</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Staff Details -->
+    <div class="card">
+        <div class="toolbar">
+            <div>
+                <div class="card__title">Staff Details</div>
+                <div class="card__desc">Hospital staff information</div>
+            </div>
+            <div class="toolbar__group">
+                <div class="search">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="7"/>
+                        <path d="m21 21-4.3-4.3"/>
+                    </svg>
+                    <input type="text" id="staffSearch"
+                           placeholder="Search staff records..."
+                           onkeyup="searchStaff()">
+                </div>
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <table class="data-table" id="staffTable">
+                <thead>
+                    <tr>
+                        {% for column in columns %}
+                        <th>{{ column }}</th>
+                        {% endfor %}
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for member in staff %}
+                    <tr>
+                        {% for value in member %}
+                        <td>{{ value }}</td>
+                        {% endfor %}
+
+                        <td>
+                            <div class="actions">
+                                <a href="/edit_staff/{{ member[0] }}"
+                                   class="btn btn--outline btn--sm">Edit</a>
+
+                                <form method="POST"
+                                      action="/delete_staff/{{ member[0] }}"
+                                      onsubmit="return confirm('Are you sure you want to delete this staff member?');">
+                                    <button type="submit" class="btn btn--danger btn--sm">
+                                        Delete
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td class="empty-cell" colspan="{{ columns|length + 1 }}">No staff records found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
 
 </div>
 

@@ -1,54 +1,90 @@
-
 {% extends "base.html" %}
 
 {% block title %}Reports | MediCare+{% endblock %}
 
-{% block page_heading %}Reports & Export{% endblock %}
+{% block page_heading %}Reports &amp; Export{% endblock %}
+{% block page_sub %}View and export hospital records{% endblock %}
 
 {% block content %}
 
 <div class="page-header">
-    <h2>Hospital Reports</h2>
-    <p>View and manage hospital records and reports.</p>
+    <div>
+        <h2>Hospital Reports</h2>
+        <p>View and export hospital records as CSV files.</p>
+    </div>
+    <div class="page-header__actions">
+        <a href="/" class="btn btn--ghost btn--sm">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 12H5M11 18l-6-6 6-6"/>
+            </svg>
+            Back to Dashboard
+        </a>
+    </div>
 </div>
 
-<!-- Back to Dashboard Button -->
-<div style="margin: 20px 0;">
-    <a href="/" class="report-btn">Back to Dashboard</a>
-</div>
-
-<div class="report-container">
+<div class="report-grid">
 
     <div class="report-card">
-        <h3>Patient Report</h3>
-        <p>View registered patient details.</p>
-        <a href="/patient_report" class="report-btn">
-            View Report
-        </a>
+        <div class="report-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+        </div>
+        <div class="report-card__title">Patient Report</div>
+        <p class="report-card__desc">View registered patient details.</p>
+        <div>
+            <a href="/patient_report" class="btn btn--primary btn--sm">View Report</a>
+        </div>
     </div>
 
-    <div class="report-card">
-        <h3>Appointment Report</h3>
-        <p>View hospital appointment details.</p>
-        <a href="/appointment_report" class="report-btn">
-            View Report
-        </a>
+    <div class="report-card" data-tone="teal">
+        <div class="report-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2"/>
+                <path d="M16 2v4M8 2v4M3 10h18"/>
+            </svg>
+        </div>
+        <div class="report-card__title">Appointment Report</div>
+        <p class="report-card__desc">View hospital appointment details.</p>
+        <div>
+            <a href="/appointment_report" class="btn btn--primary btn--sm">View Report</a>
+        </div>
     </div>
 
-    <div class="report-card">
-        <h3>Billing Report</h3>
-        <p>View payment and billing details.</p>
-        <a href="/billing_report" class="report-btn">
-            View Report
-        </a>
+    <div class="report-card" data-tone="violet">
+        <div class="report-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="5" width="20" height="14" rx="2"/>
+                <path d="M2 10h20"/>
+            </svg>
+        </div>
+        <div class="report-card__title">Billing Report</div>
+        <p class="report-card__desc">View payment and billing details.</p>
+        <div>
+            <a href="/billing_report" class="btn btn--primary btn--sm">View Report</a>
+        </div>
     </div>
 
-    <div class="report-card">
-        <h3>Doctor Report</h3>
-        <p>View registered doctor details.</p>
-        <a href="/doctor_report" class="report-btn">
-            View Report
-        </a>
+    <div class="report-card" data-tone="amber">
+        <div class="report-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 8v8M8 12h8"/>
+            </svg>
+        </div>
+        <div class="report-card__title">Doctor Report</div>
+        <p class="report-card__desc">View registered doctor details.</p>
+        <div>
+            <a href="/doctor_report" class="btn btn--primary btn--sm">View Report</a>
+        </div>
     </div>
 
 </div>

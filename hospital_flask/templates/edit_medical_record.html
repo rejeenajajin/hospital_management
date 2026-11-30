@@ -1,69 +1,86 @@
-
 {% extends "base.html" %}
 
 {% block title %}Edit Medical Record | MediCare+{% endblock %}
 
 {% block page_heading %}Edit Medical Record{% endblock %}
+{% block page_sub %}Update medical record information{% endblock %}
 
 {% block content %}
 
-<h2>Update Medical Record</h2>
-<p>Edit patient medical history and treatment details</p>
-
-<form method="POST" class="appointment-form">
-
-    <div class="form-group">
-        <label>Patient</label>
-        <select name="patient_id" required>
-            {% for patient in patients %}
-            <option value="{{ patient[0] }}"
-                {% if patient[0] == record[1] %}selected{% endif %}>
-                {{ patient[1] }} {{ patient[2] }}
-            </option>
-            {% endfor %}
-        </select>
+<div class="page-header">
+    <div>
+        <h2>Update Medical Record</h2>
+        <p>Edit patient medical history and treatment details.</p>
     </div>
+</div>
 
-    <div class="form-group">
-        <label>Doctor</label>
-        <select name="doctor_id" required>
-            {% for doctor in doctors %}
-            <option value="{{ doctor[0] }}"
-                {% if doctor[0] == record[2] %}selected{% endif %}>
-                {{ doctor[1] }} {{ doctor[2] }}
-            </option>
-            {% endfor %}
-        </select>
+<div class="stack" style="max-width: 760px;">
+    <div class="card">
+        <div class="card__head">
+            <div>
+                <div class="card__title">Record Information</div>
+                <div class="card__desc">Changes are saved immediately on submit.</div>
+            </div>
+        </div>
+        <div class="card__body">
+            <form method="POST">
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label>Patient</label>
+                        <select class="select" name="patient_id" required>
+                            {% for patient in patients %}
+                            <option value="{{ patient[0] }}"
+                                {% if patient[0] == record[1] %}selected{% endif %}>
+                                {{ patient[1] }} {{ patient[2] }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Doctor</label>
+                        <select class="select" name="doctor_id" required>
+                            {% for doctor in doctors %}
+                            <option value="{{ doctor[0] }}"
+                                {% if doctor[0] == record[2] %}selected{% endif %}>
+                                {{ doctor[1] }} {{ doctor[2] }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Diagnosis</label>
+                        <input class="input" type="text" name="diagnosis"
+                               value="{{ record[3] }}" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Visit Date</label>
+                        <input class="input" type="date" name="visit_date"
+                               value="{{ record[5] }}" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Treatment</label>
+                        <textarea class="textarea" name="treatment">{{ record[4] or '' }}</textarea>
+                    </div>
+
+                    <div class="field">
+                        <label>Notes</label>
+                        <textarea class="textarea" name="notes">{{ record[6] or '' }}</textarea>
+                    </div>
+
+                </div>
+
+                <div class="form-actions mt-22">
+                    <button type="submit" class="btn btn--primary">Update Medical Record</button>
+                    <a href="/medical_records" class="btn btn--ghost">Cancel</a>
+                </div>
+            </form>
+        </div>
     </div>
-
-    <div class="form-group">
-        <label>Diagnosis</label>
-        <input type="text" name="diagnosis"
-               value="{{ record[3] }}" required>
-    </div>
-
-    <div class="form-group">
-        <label>Treatment</label>
-        <textarea name="treatment">{{ record[4] or '' }}</textarea>
-    </div>
-
-    <div class="form-group">
-        <label>Visit Date</label>
-        <input type="date" name="visit_date"
-               value="{{ record[5] }}" required>
-    </div>
-
-    <div class="form-group">
-        <label>Notes</label>
-        <textarea name="notes">{{ record[6] or '' }}</textarea>
-    </div>
-
-    <button type="submit" class="appointment-submit">
-        Update Medical Record
-    </button>
-
-</form>
-
-<a href="/medical_records">Back to Medical Records</a>
+</div>
 
 {% endblock %}
