@@ -1,0 +1,63 @@
+
+{% extends "base.html" %}
+
+{% block title %}Edit Appointment | MediCare+{% endblock %}
+
+{% block page_heading %}Edit Appointment{% endblock %}
+
+{% block content %}
+
+<h2>Update Appointment Details</h2>
+
+<form method="POST" class="appointment-form">
+
+    <div class="form-group">
+        <label>Patient</label>
+        <select name="patient_id" required>
+            {% for patient in patients %}
+            <option value="{{ patient[0] }}"
+                {% if patient[0] == appointment[1] %}selected{% endif %}>
+                {{ patient[1] }} {{ patient[2] }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Doctor</label>
+        <select name="doctor_id" required>
+            {% for doctor in doctors %}
+            <option value="{{ doctor[0] }}"
+                {% if doctor[0] == appointment[2] %}selected{% endif %}>
+                Dr. {{ doctor[1] }} {{ doctor[2] }} - {{ doctor[3] }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Appointment Date</label>
+        <input type="date" name="appointment_date"
+               value="{{ appointment[3] }}" required>
+    </div>
+
+    <div class="form-group">
+        <label>Appointment Time</label>
+        <input type="time" name="appointment_time"
+               value="{{ appointment[4] }}" required>
+    </div>
+
+    <div class="form-group">
+        <label>Status</label>
+        <input type="text" name="status"
+               value="{{ appointment[5] }}" required>
+    </div>
+
+    <button type="submit" class="appointment-submit">
+        Update Appointment
+    </button>
+
+</form>
+
+{% endblock %}
+

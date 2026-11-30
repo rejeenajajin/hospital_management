@@ -1,0 +1,274 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Hospital Management System{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <h2>✚ MediCare+</h2>
+                <p>HOSPITAL MANAGEMENT</p>
+            </div>
+
+            <nav>
+                <a href="/">Dashboard</a>
+                <a href="/patients">Patients</a>
+                <a href="/appointments">Appointments</a>
+                <a href="/doctors">Doctors</a>
+                <a href="/departments">Departments</a>
+                <a href="/medical_records">Medical Records</a>
+                <a href="/prescriptions">Prescriptions</a>
+                <a href="/billing">Billing</a>
+                <a href="/admissions">Admissions</a>
+                <a href="/rooms">Rooms</a>
+                <a href="/staff">Staff</a>
+                <a href="/reports">Reports & Export</a>
+            </nav>
+
+            <!-- Logout Button -->
+            <div class="sidebar-logout">
+                <a href="/logout" class="logout-btn">Logout</a>
+            </div>
+
+            <div class="sidebar-footer">
+                <p>Hospital Management System</p>
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <h2>{% block page_heading %}Dashboard{% endblock %}</h2>
+                <span>Administrator</span>
+            </header>
+
+            <section class="content">
+
+                {% block content %}
+                {% endblock %}
+
+            </section>
+
+        </main>
+
+    </div>
+
+<script>
+
+function searchPatients() {
+    let input = document.getElementById("patientSearch");
+    let filter = input.value.trim().toLowerCase();
+
+    let table = document.getElementById("patientTable");
+    let rows = table.getElementsByTagName("tbody")[0].getElementsByTagName("tr");
+
+    for (let i = 0; i < rows.length; i++) {
+        let patientId = rows[i].cells[0].textContent.trim().toLowerCase();
+        let patientName = (
+            rows[i].cells[1].textContent + " " +
+            rows[i].cells[2].textContent
+        ).toLowerCase();
+
+        if (patientId === filter || patientName.includes(filter)) {
+            rows[i].style.display = "";
+        } else {
+            rows[i].style.display = "none";
+        }
+    }
+}
+
+function searchDoctors() {
+    let input = document.getElementById("doctorSearch");
+    let filter = input.value.trim().toLowerCase();
+
+    let table = document.getElementById("doctorTable");
+    let rows = table.getElementsByTagName("tbody")[0].getElementsByTagName("tr");
+
+    for (let i = 0; i < rows.length; i++) {
+        let doctorId = rows[i].cells[0].textContent.trim().toLowerCase();
+
+        let doctorName = (
+            rows[i].cells[1].textContent + " " +
+            rows[i].cells[2].textContent
+        ).toLowerCase();
+
+        if (doctorId === filter || doctorName.includes(filter)) {
+            rows[i].style.display = "";
+        } else {
+            rows[i].style.display = "none";
+        }
+    }
+}
+
+function searchDepartments() {
+    let input = document.getElementById("departmentSearch");
+    let filter = input.value.trim().toLowerCase();
+
+    let table = document.getElementById("departmentTable");
+    let rows = table.getElementsByTagName("tbody")[0].getElementsByTagName("tr");
+
+    for (let i = 0; i < rows.length; i++) {
+        let departmentId = rows[i].cells[0].textContent.trim().toLowerCase();
+        let departmentName = rows[i].cells[1].textContent.trim().toLowerCase();
+
+        if (departmentId === filter || departmentName.includes(filter)) {
+            rows[i].style.display = "";
+        } else {
+            rows[i].style.display = "none";
+        }
+    }
+}
+
+function searchAppointments() {
+    let input = document.getElementById("appointmentSearch");
+    let filter = input.value.trim().toLowerCase();
+
+    let table = document.getElementById("appointmentTable");
+    let rows = table.getElementsByTagName("tbody")[0].getElementsByTagName("tr");
+
+    for (let i = 0; i < rows.length; i++) {
+        let appointmentId = rows[i].cells[0].textContent.trim().toLowerCase();
+        let patientName = rows[i].cells[1].textContent.trim().toLowerCase();
+        let doctorName = rows[i].cells[2].textContent.trim().toLowerCase();
+        let status = rows[i].cells[6].textContent.trim().toLowerCase();
+
+        if (
+            appointmentId === filter ||
+            patientName.includes(filter) ||
+            doctorName.includes(filter) ||
+            status.includes(filter)
+        ) {
+            rows[i].style.display = "";
+        } else {
+            rows[i].style.display = "none";
+        }
+    }
+}
+
+function searchMedicalRecords() {
+    let input = document.getElementById("medicalRecordSearch");
+    let filter = input.value.trim().toLowerCase();
+
+    let table = document.getElementById("medicalRecordTable");
+    let rows = table.getElementsByTagName("tbody")[0].getElementsByTagName("tr");
+
+    for (let i = 0; i < rows.length; i++) {
+        let rowText = rows[i].textContent.toLowerCase();
+
+        if (rowText.includes(filter)) {
+            rows[i].style.display = "";
+        } else {
+            rows[i].style.display = "none";
+        }
+    }
+}
+
+function searchPrescriptions() {
+    let input = document.getElementById("prescriptionSearch");
+    let filter = input.value.trim().toLowerCase();
+
+    let table = document.getElementById("prescriptionTable");
+    let rows = table.getElementsByTagName("tbody")[0].getElementsByTagName("tr");
+
+    for (let i = 0; i < rows.length; i++) {
+        let rowText = rows[i].textContent.toLowerCase();
+
+        if (rowText.includes(filter)) {
+            rows[i].style.display = "";
+        } else {
+            rows[i].style.display = "none";
+        }
+    }
+}
+
+function searchBilling() {
+    let input = document.getElementById("billingSearch");
+    let filter = input.value.trim().toLowerCase();
+
+    let table = document.getElementById("billingTable");
+    let rows = table.getElementsByTagName("tbody")[0].getElementsByTagName("tr");
+
+    for (let i = 0; i < rows.length; i++) {
+        let rowText = rows[i].textContent.toLowerCase();
+
+        if (rowText.includes(filter)) {
+            rows[i].style.display = "";
+        } else {
+            rows[i].style.display = "none";
+        }
+    }
+}
+
+function searchAdmissions() {
+    let input = document.getElementById("admissionSearch");
+    let filter = input.value.trim().toLowerCase();
+
+    let table = document.getElementById("admissionTable");
+    let rows = table.getElementsByTagName("tbody")[0].getElementsByTagName("tr");
+
+    for (let i = 0; i < rows.length; i++) {
+        let rowText = rows[i].textContent.toLowerCase();
+
+        if (rowText.includes(filter)) {
+            rows[i].style.display = "";
+        } else {
+            rows[i].style.display = "none";
+        }
+    }
+}
+
+function searchRooms() {
+    let input = document.getElementById("roomSearch");
+    let filter = input.value.trim().toLowerCase();
+
+    let table = document.getElementById("roomTable");
+    let rows = table.getElementsByTagName("tbody")[0].getElementsByTagName("tr");
+
+    for (let i = 0; i < rows.length; i++) {
+        let rowText = rows[i].textContent.toLowerCase();
+
+        if (rowText.includes(filter)) {
+            rows[i].style.display = "";
+        } else {
+            rows[i].style.display = "none";
+        }
+    }
+}
+
+function searchStaff() {
+    let input = document.getElementById("staffSearch");
+    let filter = input.value.trim().toLowerCase();
+
+    let table = document.getElementById("staffTable");
+    let rows = table.getElementsByTagName("tbody")[0].getElementsByTagName("tr");
+
+    for (let i = 0; i < rows.length; i++) {
+        let rowText = rows[i].textContent.toLowerCase();
+
+        if (rowText.includes(filter)) {
+            rows[i].style.display = "";
+        } else {
+            rows[i].style.display = "none";
+        }
+    }
+}
+
+</script>
+
+</body>
+</html>

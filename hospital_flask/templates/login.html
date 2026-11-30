@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | MediCare+</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="login-page">
+
+    <div class="login-container">
+
+        <!-- Left Side: Login Form -->
+        <div class="login-form-section">
+
+            <div class="login-logo">
+                <h1>✚ MediCare+</h1>
+                <p>HOSPITAL MANAGEMENT SYSTEM</p>
+            </div>
+
+            <div class="login-heading">
+                <h2>Welcome Back!</h2>
+                <p>Please login to your admin account.</p>
+            </div>
+
+            <!-- Error Messages -->
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="login-error">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <!-- Login Form -->
+            <form method="POST" action="/login">
+
+                <div class="login-input-group">
+                    <label>Username</label>
+                    <input
+                        type="text"
+                        name="username"
+                        placeholder="Enter your username"
+                        required
+                    >
+                </div>
+
+                <div class="login-input-group">
+                    <label>Password</label>
+                    <input
+                        type="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="login-btn">
+                    Login
+                </button>
+
+            </form>
+
+            <p class="login-footer">
+                © 2026 MediCare+ | Hospital Management System
+            </p>
+
+        </div>
+
+        <!-- Right Side: Hospital Illustration -->
+        <div class="login-image-section">
+
+            <div class="hospital-illustration">
+
+                <svg viewBox="0 0 500 400"
+                     xmlns="http://www.w3.org/2000/svg"
+                     width="100%">
+
+                    <rect x="110" y="85" width="280" height="270"
+                          rx="12" fill="#ffffff"
+                          stroke="#2563eb" stroke-width="5"/>
+
+                    <rect x="195" y="30" width="110" height="55"
+                          rx="8" fill="#2563eb"/>
+
+                    <path d="M250 40 V75 M232 57.5 H268"
+                          stroke="white" stroke-width="9"
+                          stroke-linecap="round"/>
+
+                    <g fill="#bfdbfe">
+                        <rect x="140" y="120" width="45" height="45" rx="5"/>
+                        <rect x="225" y="120" width="45" height="45" rx="5"/>
+                        <rect x="310" y="120" width="45" height="45" rx="5"/>
+
+                        <rect x="140" y="195" width="45" height="45" rx="5"/>
+                        <rect x="310" y="195" width="45" height="45" rx="5"/>
+                    </g>
+
+                    <g fill="#2563eb">
+                        <rect x="157" y="130" width="10" height="25"/>
+                        <rect x="149" y="138" width="26" height="10"/>
+
+                        <rect x="242" y="130" width="10" height="25"/>
+                        <rect x="234" y="138" width="26" height="10"/>
+
+                        <rect x="327" y="130" width="10" height="25"/>
+                        <rect x="319" y="138" width="26" height="10"/>
+                    </g>
+
+                    <rect x="215" y="255" width="70" height="100"
+                          rx="5" fill="#2563eb"/>
+
+                    <circle cx="272" cy="305" r="4" fill="white"/>
+
+                    <path d="M65 355 H435"
+                          stroke="#2563eb" stroke-width="7"
+                          stroke-linecap="round"/>
+
+                </svg>
+
+            </div>
+
+            <h2>Your Health, Our Priority</h2>
+
+            <p>
+                Making hospital management simpler,
+                smarter and more efficient.
+            </p>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,56 @@
+
+{% extends "base.html" %}
+
+{% block title %}Reports | MediCare+{% endblock %}
+
+{% block page_heading %}Reports & Export{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h2>Hospital Reports</h2>
+    <p>View and manage hospital records and reports.</p>
+</div>
+
+<!-- Back to Dashboard Button -->
+<div style="margin: 20px 0;">
+    <a href="/" class="report-btn">Back to Dashboard</a>
+</div>
+
+<div class="report-container">
+
+    <div class="report-card">
+        <h3>Patient Report</h3>
+        <p>View registered patient details.</p>
+        <a href="/patient_report" class="report-btn">
+            View Report
+        </a>
+    </div>
+
+    <div class="report-card">
+        <h3>Appointment Report</h3>
+        <p>View hospital appointment details.</p>
+        <a href="/appointment_report" class="report-btn">
+            View Report
+        </a>
+    </div>
+
+    <div class="report-card">
+        <h3>Billing Report</h3>
+        <p>View payment and billing details.</p>
+        <a href="/billing_report" class="report-btn">
+            View Report
+        </a>
+    </div>
+
+    <div class="report-card">
+        <h3>Doctor Report</h3>
+        <p>View registered doctor details.</p>
+        <a href="/doctor_report" class="report-btn">
+            View Report
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

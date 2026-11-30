@@ -1,0 +1,80 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | MediCare+{% endblock %}
+
+{% block page_heading %}Dashboard Overview{% endblock %}
+
+{% block content %}
+
+<div class="welcome-section">
+    <h2>Welcome to MediCare+</h2>
+    <p>Hospital Management System Overview</p>
+</div>
+
+<!-- Statistics Cards -->
+<div class="dashboard-cards">
+
+    <a href="/patients" class="stat-card">
+        <div class="card-icon">👥</div>
+        <h3>Total Patients</h3>
+        <h2>{{ patient_count }}</h2>
+    </a>
+
+    <a href="/doctors" class="stat-card">
+        <div class="card-icon">🩺</div>
+        <h3>Total Doctors</h3>
+        <h2>{{ doctor_count }}</h2>
+    </a>
+
+    <a href="/appointments" class="stat-card">
+        <div class="card-icon">📅</div>
+        <h3>Total Appointments</h3>
+        <h2>{{ appointment_count }}</h2>
+    </a>
+
+    <!-- Paid Revenue -->
+    <a href="/billing?status=Paid" class="stat-card">
+        <div class="card-icon">💰</div>
+        <h3>Total Revenue</h3>
+        <h2>₹ {{ total_revenue }}</h2>
+    </a>
+
+    <!-- Available Rooms -->
+    <a href="/rooms?status=Available" class="stat-card">
+        <div class="card-icon">🟢</div>
+        <h3>Available Rooms</h3>
+        <h2>{{ available_rooms }}</h2>
+    </a>
+
+    <!-- Occupied Rooms -->
+    <a href="/rooms?status=Occupied" class="stat-card">
+        <div class="card-icon">🔴</div>
+        <h3>Occupied Rooms</h3>
+        <h2>{{ occupied_rooms }}</h2>
+    </a>
+
+    <!-- Today's Appointments -->
+    <a href="/appointments" class="stat-card">
+        <div class="card-icon">🗓️</div>
+        <h3>Today's Appointments</h3>
+        <h2>{{ today_appointments }}</h2>
+    </a>
+
+    <!-- Pending Payments -->
+    <a href="/billing?status=Pending" class="stat-card">
+        <div class="card-icon">⏳</div>
+        <h3>Pending Payments</h3>
+        <h2>₹ {{ pending_payments }}</h2>
+    </a>
+
+    <!-- Partial Payments -->
+    <a href="/billing?status=Partial" class="stat-card">
+        <div class="card-icon">💳</div>
+        <h3>Partial Payments</h3>
+        <h2>₹ {{ partial_payments }}</h2>
+    </a>
+
+</div>
+
+{% endblock %}

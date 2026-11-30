@@ -1,0 +1,824 @@
+
+/* General Settings */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: #f3f7fd;
+    color: #26364a;
+}
+
+/* Main Layout */
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    background: #ffffff;
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 2px 0 12px rgba(0, 0, 0, 0.05);
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 35px;
+    color: #174f91;
+}
+
+.logo h2 {
+    font-size: 25px;
+}
+
+.logo p {
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin-top: 5px;
+}
+
+/* Navigation */
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar nav a {
+    text-decoration: none;
+    color: #526174;
+    padding: 13px 15px;
+    border-radius: 9px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background: #eaf2fc;
+    color: #174f91;
+    font-weight: 600;
+}
+
+/* Sidebar Footer */
+.sidebar-footer {
+    margin-top: auto;
+    padding-top: 25px;
+    color: #8290a3;
+    font-size: 11px;
+    text-align: center;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 25px 35px;
+}
+
+/* Topbar */
+.topbar {
+    background: #ffffff;
+    padding: 20px 25px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+    margin-bottom: 25px;
+}
+
+.topbar h2 {
+    color: #174f91;
+    font-size: 22px;
+}
+
+.topbar span {
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* Page Content */
+.content {
+    background: #ffffff;
+    min-height: 500px;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .app-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .main-content {
+        padding: 15px;
+    }
+
+    .sidebar nav {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .topbar {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+}
+
+
+/* Table Styling */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 20px;
+    border-radius: 10px;
+}
+
+table {
+    width: 100%;
+    min-width: 800px;
+    border-collapse: collapse;
+    background: #ffffff;
+}
+
+table th {
+    background: #eaf2fc;
+    color: #174f91;
+    font-weight: 600;
+    text-align: left;
+    padding: 16px 20px;
+    border-bottom: 2px solid #d5e3f5;
+    white-space: nowrap;
+}
+
+table td {
+    padding: 15px 20px;
+    color: #526174;
+    border-bottom: 1px solid #e8eef5;
+    white-space: nowrap;
+}
+
+table tr:hover {
+    background: #f5f9ff;
+}
+
+
+/* Patient Form Styling */
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 7px;
+    color: #174f91;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d5e3f5;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #526174;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #2878c7;
+}
+
+.form-group textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+form button {
+    background: #174f91;
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+form button:hover {
+    background: #103b70;
+}
+
+/* Patient Action Buttons */
+
+.action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.action-buttons a {
+    text-decoration: none;
+}
+
+.action-buttons button {
+    min-width: 75px;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.edit-btn {
+    background-color: #2878c7;
+    color: white;
+}
+
+.edit-btn:hover {
+    background-color: #174f91;
+}
+
+.delete-btn {
+    background-color: #dc3545;
+    color: white;
+}
+
+.delete-btn:hover {
+    background-color: #b02a37;
+}
+
+/* Appointment Form */
+
+.appointment-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 850px;
+    padding: 25px;
+    margin: 20px 0;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.appointment-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.appointment-form label {
+    font-weight: 600;
+    color: #263b53;
+}
+
+.appointment-form input,
+.appointment-form select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #ccd5df;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.appointment-submit {
+    grid-column: 1 / -1;
+    padding: 13px;
+    background: #205493;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.appointment-submit:hover {
+    background: #163f70;
+}
+
+@media (max-width: 650px) {
+    .appointment-form {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Action Buttons */
+.action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.action-buttons form {
+    margin: 0;
+}
+
+/* Common Button Styling */
+.action-buttons .edit-btn,
+.action-buttons .delete-btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 90px !important;
+    height: 44px !important;
+    min-width: 90px !important;
+    padding: 0 !important;
+    color: white !important;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px !important;
+    font-weight: 600;
+    text-decoration: none !important;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+/* Edit Button */
+.action-buttons .edit-btn {
+    background-color: #2878c7 !important;
+}
+
+/* Delete Button */
+.action-buttons .delete-btn {
+    background-color: #e83245 !important;
+}
+
+/* Staff Edit Button */
+#staffTable .edit-btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 90px;
+    height: 44px;
+    padding: 0;
+    background-color: #2878c7;
+    color: white !important;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none !important;
+    box-sizing: border-box;
+}
+
+
+/* Dashboard Statistics Cards */
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e8edf5;
+}
+
+.stat-card .card-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.stat-card h3 {
+    font-size: 16px;
+    margin: 8px 0;
+    color: #344563;
+}
+
+.stat-card h2 {
+    font-size: 26px;
+    margin: 8px 0 0;
+    color: #1e3557;
+}
+
+/* Dashboard Quick Access */
+.dashboard-section {
+    margin-top: 30px;
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+}
+
+.quick-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.quick-links a {
+    background: #2878c7;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 7px;
+    text-decoration: none;
+}
+
+/* Responsive Dashboard */
+@media (max-width: 1100px) {
+    .dashboard-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Clickable Dashboard Cards */
+.stat-card {
+    display: block;
+    text-decoration: none !important;
+    color: inherit !important;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.14);
+}
+
+.stat-card h2,
+.stat-card h3 {
+    color: #1e3557;
+}
+
+
+
+/* Appointment Details Layout */
+
+#appointmentTable {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: collapse;
+}
+
+#appointmentTable th,
+#appointmentTable td {
+    padding: 14px 16px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+#appointmentTable th {
+    background-color: #f1f5fb;
+}
+
+#appointmentTable tbody tr {
+    border-bottom: 1px solid #e5eaf1;
+}
+
+#appointmentTable tbody tr:hover {
+    background-color: #f8faff;
+}
+
+
+/* Appointment Filters - Improved Spacing */
+
+.appointment-filters {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 22px;
+    padding: 20px;
+    margin: 20px 0 28px;
+    background-color: #f8fbff;
+    border: 1px solid #e4edf8;
+    border-radius: 12px;
+}
+
+.appointment-filters .form-group {
+    min-width: 220px;
+    flex: 0 1 250px;
+    margin: 0;
+}
+
+.appointment-filters .form-group label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.appointment-filters button {
+    height: 44px;
+    padding: 0 24px;
+    margin-bottom: 0;
+    white-space: nowrap;
+}
+
+#appointmentTable .action-buttons {
+    gap: 10px;
+}
+
+
+/* =========================
+   LOGIN PAGE
+========================= */
+
+.login-page {
+    margin: 0;
+    min-height: 100vh;
+    background: #eaf2f8;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    box-sizing: border-box;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 1050px;
+    min-height: 570px;
+    background: #ffffff;
+    border: 2px solid #bfdbfe;
+    border-radius: 18px;
+    display: flex;
+    overflow: hidden;
+    box-shadow: 0 10px 35px rgba(37, 99, 235, 0.12);
+}
+
+.login-form-section {
+    width: 50%;
+    padding: 55px 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.login-logo {
+    margin-bottom: 45px;
+}
+
+.login-logo h1 {
+    color: #1565c0;
+    font-size: 30px;
+    margin: 0 0 7px;
+}
+
+.login-logo p {
+    color: #64748b;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+.login-heading h2 {
+    color: #1e293b;
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.login-heading p {
+    color: #64748b;
+    margin-bottom: 28px;
+}
+
+.login-input-group {
+    margin-bottom: 20px;
+}
+
+.login-input-group label {
+    display: block;
+    color: #334155;
+    font-weight: bold;
+    margin-bottom: 9px;
+}
+
+.login-input-group input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    box-sizing: border-box;
+    font-size: 14px;
+    outline: none;
+}
+
+.login-input-group input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.login-btn {
+    width: 100%;
+    padding: 14px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.login-btn:hover {
+    background: #1d4ed8;
+}
+
+.login-error {
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 11px;
+    border-radius: 6px;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+.login-footer {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 11px;
+    margin-top: 35px;
+}
+
+/* Right Illustration Section */
+
+.login-image-section {
+    width: 50%;
+    background: #eff6ff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 35px;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.hospital-illustration {
+    width: 100%;
+    max-width: 420px;
+}
+
+.login-image-section h2 {
+    color: #1e40af;
+    font-size: 25px;
+    margin-top: 15px;
+}
+
+.login-image-section p {
+    color: #64748b;
+    line-height: 1.7;
+    max-width: 320px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 750px) {
+    .login-container {
+        max-width: 450px;
+        min-height: auto;
+    }
+
+    .login-form-section {
+        width: 100%;
+        padding: 40px 25px;
+    }
+
+    .login-image-section {
+        display: none;
+    }
+}
+
+/* Sidebar Logout Button */
+
+.sidebar-logout {
+    padding: 10px 15px;
+    margin-top: auto;
+}
+
+.logout-btn {
+    display: block;
+    background: #dc2626;
+    color: white !important;
+    text-align: center;
+    padding: 12px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.logout-btn:hover {
+    background: #b91c1c;
+}
+
+
+/* =========================
+   REPORTS PAGE
+========================= */
+
+.page-header {
+    margin-bottom: 25px;
+}
+
+.page-header h2 {
+    color: #1e293b;
+    margin-bottom: 8px;
+}
+
+.page-header p {
+    color: #64748b;
+}
+
+.report-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.report-card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+.report-card h3 {
+    color: #1e40af;
+    margin-bottom: 10px;
+}
+
+.report-card p {
+    color: #64748b;
+    margin-bottom: 20px;
+}
+
+.report-btn {
+    display: inline-block;
+    background: #2563eb;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.report-btn:hover {
+    background: #1d4ed8;
+}
+
+@media (max-width: 650px) {
+    .report-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Dashboard Cards - Improved 3 x 3 Layout */
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .dashboard-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+}

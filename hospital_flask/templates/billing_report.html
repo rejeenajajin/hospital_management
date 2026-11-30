@@ -1,0 +1,71 @@
+
+{% extends "base.html" %}
+
+{% block title %}Billing Report | MediCare+{% endblock %}
+
+{% block page_heading %}Billing Report{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h2>Billing Records</h2>
+    <p>Complete list of hospital billing and payment details.</p>
+</div>
+
+<!-- Report Actions -->
+<div style="margin-bottom: 20px; display: flex; gap: 10px;">
+
+    <a href="/export_billing" class="report-btn">
+        Download CSV
+    </a>
+
+    <a href="/reports" class="report-btn">
+        Back to Reports
+    </a>
+
+</div>
+
+<!-- Billing Report Table -->
+<div class="table-container">
+
+    <table>
+        <thead>
+            <tr>
+                <th>Bill ID</th>
+                <th>Patient Name</th>
+                <th>Appointment ID</th>
+                <th>Bill Date</th>
+                <th>Total Amount</th>
+                <th>Payment Status</th>
+                <th>Payment Method</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for bill in bills %}
+            <tr>
+                <td>{{ bill.bill_id }}</td>
+
+                <td>
+                    {{ bill.first_name }}
+                    {{ bill.last_name }}
+                </td>
+
+                <td>{{ bill.appointment_id }}</td>
+                <td>{{ bill.bill_date }}</td>
+                <td>₹{{ bill.total_amount }}</td>
+                <td>{{ bill.payment_status }}</td>
+                <td>{{ bill.payment_method }}</td>
+            </tr>
+
+            {% else %}
+            <tr>
+                <td colspan="7">No billing records found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,70 @@
+
+{% extends "base.html" %}
+
+{% block title %}Edit Patient | MediCare+{% endblock %}
+
+{% block page_heading %}Edit Patient{% endblock %}
+
+{% block content %}
+
+<h2>Update Patient Details</h2>
+<p>Edit patient information</p>
+
+<form method="POST" class="appointment-form">
+
+    <div class="form-group">
+        <label>First Name</label>
+        <input type="text" name="first_name"
+               value="{{ patient[1] }}" required>
+    </div>
+
+    <div class="form-group">
+        <label>Last Name</label>
+        <input type="text" name="last_name"
+               value="{{ patient[2] }}" required>
+    </div>
+
+    <div class="form-group">
+        <label>Date of Birth</label>
+        <input type="date" name="date_of_birth"
+               value="{{ patient[3] }}" required>
+    </div>
+
+    <div class="form-group">
+        <label>Gender</label>
+        <select name="gender" required>
+            <option value="Male"
+                {% if patient[4] == 'Male' %}selected{% endif %}>
+                Male
+            </option>
+
+            <option value="Female"
+                {% if patient[4] == 'Female' %}selected{% endif %}>
+                Female
+            </option>
+
+            <option value="Other"
+                {% if patient[4] == 'Other' %}selected{% endif %}>
+                Other
+            </option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Phone</label>
+        <input type="text" name="phone"
+               value="{{ patient[5] }}" required>
+    </div>
+
+    <div class="form-group">
+        <label>Address</label>
+        <textarea name="address" required>{{ patient[6] }}</textarea>
+    </div>
+
+    <button type="submit" class="appointment-submit">
+        Update Patient
+    </button>
+
+</form>
+
+{% endblock %}

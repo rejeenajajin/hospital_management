@@ -1,0 +1,219 @@
+
+{% extends "base.html" %}
+
+{% block title %}Patient History | MediCare+{% endblock %}
+
+{% block page_heading %}Patient History{% endblock %}
+
+{% block content %}
+
+<h2>Patient History</h2>
+<p>Complete medical and hospital history</p>
+
+<!-- Patient Information -->
+<div class="dashboard-section">
+
+    <h3>Patient Information</h3>
+
+    <table>
+        <tr>
+            <th>Patient ID</th>
+            <td>{{ patient.patient_id }}</td>
+        </tr>
+
+        <tr>
+            <th>First Name</th>
+            <td>{{ patient.first_name }}</td>
+        </tr>
+
+        <tr>
+            <th>Last Name</th>
+            <td>{{ patient.last_name }}</td>
+        </tr>
+
+        <tr>
+            <th>Date of Birth</th>
+            <td>{{ patient.date_of_birth }}</td>
+        </tr>
+
+        <tr>
+            <th>Gender</th>
+            <td>{{ patient.gender }}</td>
+        </tr>
+
+        <tr>
+            <th>Phone</th>
+            <td>{{ patient.phone }}</td>
+        </tr>
+
+        <tr>
+            <th>Address</th>
+            <td>{{ patient.address }}</td>
+        </tr>
+    </table>
+
+</div>
+
+<hr>
+
+<!-- Appointment History -->
+<h3>Appointment History</h3>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Appointment ID</th>
+                <th>Doctor</th>
+                <th>Appointment Date</th>
+                <th>Appointment Time</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for appointment in appointments %}
+            <tr>
+                <td>{{ appointment.appointment_id }}</td>
+                <td>
+                    {{ appointment.doctor_first_name }}
+                    {{ appointment.doctor_last_name }}
+                </td>
+                <td>{{ appointment.appointment_date }}</td>
+                <td>{{ appointment.appointment_time }}</td>
+                <td>{{ appointment.status }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5">No appointment records found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<hr>
+
+<!-- Medical Records -->
+<h3>Medical Records</h3>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Record ID</th>
+                <th>Doctor</th>
+                <th>Diagnosis</th>
+                <th>Treatment</th>
+                <th>Visit Date</th>
+                <th>Notes</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for record in medical_records %}
+            <tr>
+                <td>{{ record.record_id }}</td>
+                <td>
+                    {{ record.doctor_first_name }}
+                    {{ record.doctor_last_name }}
+                </td>
+                <td>{{ record.diagnosis }}</td>
+                <td>{{ record.treatment }}</td>
+                <td>{{ record.visit_date }}</td>
+                <td>{{ record.notes }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6">No medical records found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<hr>
+
+<!-- Prescription History -->
+<h3>Prescription History</h3>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Prescription ID</th>
+                <th>Record ID</th>
+                <th>Visit Date</th>
+                <th>Diagnosis</th>
+                <th>Medicine</th>
+                <th>Dosage</th>
+                <th>Frequency</th>
+                <th>Duration</th>
+                <th>Instructions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for prescription in prescriptions %}
+            <tr>
+                <td>{{ prescription.prescription_id }}</td>
+                <td>{{ prescription.record_id }}</td>
+                <td>{{ prescription.visit_date }}</td>
+                <td>{{ prescription.diagnosis }}</td>
+                <td>{{ prescription.medicine_name }}</td>
+                <td>{{ prescription.dosage }}</td>
+                <td>{{ prescription.frequency }}</td>
+                <td>{{ prescription.duration }}</td>
+                <td>{{ prescription.instructions }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="9">No prescriptions found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<hr>
+
+<!-- Billing History -->
+<h3>Billing History</h3>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Bill ID</th>
+                <th>Bill Date</th>
+                <th>Total Amount</th>
+                <th>Payment Status</th>
+                <th>Payment Method</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for bill in billing %}
+            <tr>
+                <td>{{ bill.bill_id }}</td>
+                <td>{{ bill.bill_date }}</td>
+                <td>₹ {{ bill.total_amount }}</td>
+                <td>{{ bill.payment_status }}</td>
+                <td>{{ bill.payment_method }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5">No billing records found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<br>
+
+<a href="/patients">
+    <button type="button">Back to Patients</button>
+</a>
+
+{% endblock %}

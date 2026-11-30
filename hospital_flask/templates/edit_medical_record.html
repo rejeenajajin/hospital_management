@@ -1,0 +1,69 @@
+
+{% extends "base.html" %}
+
+{% block title %}Edit Medical Record | MediCare+{% endblock %}
+
+{% block page_heading %}Edit Medical Record{% endblock %}
+
+{% block content %}
+
+<h2>Update Medical Record</h2>
+<p>Edit patient medical history and treatment details</p>
+
+<form method="POST" class="appointment-form">
+
+    <div class="form-group">
+        <label>Patient</label>
+        <select name="patient_id" required>
+            {% for patient in patients %}
+            <option value="{{ patient[0] }}"
+                {% if patient[0] == record[1] %}selected{% endif %}>
+                {{ patient[1] }} {{ patient[2] }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Doctor</label>
+        <select name="doctor_id" required>
+            {% for doctor in doctors %}
+            <option value="{{ doctor[0] }}"
+                {% if doctor[0] == record[2] %}selected{% endif %}>
+                {{ doctor[1] }} {{ doctor[2] }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Diagnosis</label>
+        <input type="text" name="diagnosis"
+               value="{{ record[3] }}" required>
+    </div>
+
+    <div class="form-group">
+        <label>Treatment</label>
+        <textarea name="treatment">{{ record[4] or '' }}</textarea>
+    </div>
+
+    <div class="form-group">
+        <label>Visit Date</label>
+        <input type="date" name="visit_date"
+               value="{{ record[5] }}" required>
+    </div>
+
+    <div class="form-group">
+        <label>Notes</label>
+        <textarea name="notes">{{ record[6] or '' }}</textarea>
+    </div>
+
+    <button type="submit" class="appointment-submit">
+        Update Medical Record
+    </button>
+
+</form>
+
+<a href="/medical_records">Back to Medical Records</a>
+
+{% endblock %}

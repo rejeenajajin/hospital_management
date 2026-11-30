@@ -1,0 +1,90 @@
+
+{% extends "base.html" %}
+
+{% block title %}Edit Admission | MediCare+{% endblock %}
+
+{% block page_heading %}Edit Admission{% endblock %}
+
+{% block content %}
+
+<h2>Update Admission Details</h2>
+<p>Edit patient admission information</p>
+
+<form method="POST" class="appointment-form">
+
+    <div class="form-group">
+        <label>Patient</label>
+        <select name="patient_id" required>
+            {% for patient in patients %}
+            <option value="{{ patient[0] }}"
+                {% if patient[0] == admission[1] %}selected{% endif %}>
+                Patient ID: {{ patient[0] }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Doctor</label>
+        <select name="doctor_id" required>
+            {% for doctor in doctors %}
+            <option value="{{ doctor[0] }}"
+                {% if doctor[0] == admission[2] %}selected{% endif %}>
+                Doctor ID: {{ doctor[0] }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Room Number</label>
+        <select name="room_number" required>
+            {% for room in rooms %}
+            <option value="{{ room[0] }}"
+                {% if room[0] == admission[3] %}selected{% endif %}>
+                {{ room[0] }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Admission Date</label>
+        <input type="date" name="admission_date"
+               value="{{ admission[4] }}" required>
+    </div>
+
+    <div class="form-group">
+        <label>Discharge Date</label>
+        <input type="date" name="discharge_date"
+               value="{{ admission[5] if admission[5] else '' }}">
+    </div>
+
+    <div class="form-group">
+        <label>Admission Reason</label>
+        <input type="text" name="admission_reason"
+               value="{{ admission[6] }}">
+    </div>
+
+    <div class="form-group">
+        <label>Status</label>
+        <select name="status">
+            <option value="Admitted"
+                {% if admission[7] == 'Admitted' %}selected{% endif %}>
+                Admitted
+            </option>
+
+            <option value="Discharged"
+                {% if admission[7] == 'Discharged' %}selected{% endif %}>
+                Discharged
+            </option>
+        </select>
+    </div>
+
+    <button type="submit" class="appointment-submit">
+        Update Admission
+    </button>
+
+</form>
+
+{% endblock %}

@@ -1,0 +1,58 @@
+
+{% extends "base.html" %}
+
+{% block title %}Edit Doctor | MediCare+{% endblock %}
+
+{% block page_heading %}Edit Doctor{% endblock %}
+
+{% block content %}
+
+<h2>Update Doctor Details</h2>
+
+<form method="POST" class="appointment-form">
+
+    <div class="form-group">
+        <label>First Name</label>
+        <input type="text" name="first_name"
+               value="{{ doctor[1] }}" required>
+    </div>
+
+    <div class="form-group">
+        <label>Last Name</label>
+        <input type="text" name="last_name"
+               value="{{ doctor[2] }}" required>
+    </div>
+
+    <div class="form-group">
+        <label>Specialization</label>
+        <input type="text" name="specialization"
+               value="{{ doctor[3] }}" required>
+    </div>
+
+    <div class="form-group">
+        <label>Phone</label>
+        <input type="text" name="phone"
+               value="{{ doctor[4] }}" required>
+    </div>
+
+    <div class="form-group">
+        <label>Department</label>
+        <select name="department_id" required>
+
+            {% for department in departments %}
+            <option value="{{ department[0] }}"
+                {% if department[0] == doctor[5] %}selected{% endif %}>
+                {{ department[1] }}
+            </option>
+            {% endfor %}
+
+        </select>
+    </div>
+
+    <button type="submit" class="appointment-submit">
+        Update Doctor
+    </button>
+
+</form>
+
+{% endblock %}
